@@ -4,6 +4,110 @@ import Layout from '../components/Layout';
 import Button from '../components/Button';
 import { Upload, CheckCircle, AlertCircle } from 'lucide-react';
 
+const FOOD_ITEMS = [
+    'apple_pie',
+    'baby_back_ribs',
+    'baklava',
+    'beef_carpaccio',
+    'beef_tartare',
+    'beet_salad',
+    'beignets',
+    'bibimbap',
+    'bread_pudding',
+    'breakfast_burrito',
+    'bruschetta',
+    'caesar_salad',
+    'cannoli',
+    'caprese_salad',
+    'carrot_cake',
+    'ceviche',
+    'cheesecake',
+    'cheese_plate',
+    'chicken_curry',
+    'chicken_quesadilla',
+    'chicken_wings',
+    'chocolate_cake',
+    'chocolate_mousse',
+    'churros',
+    'clam_chowder',
+    'club_sandwich',
+    'crab_cakes',
+    'creme_brulee',
+    'croque_madame',
+    'cup_cakes',
+    'deviled_eggs',
+    'donuts',
+    'dumplings',
+    'edamame',
+    'eggs_benedict',
+    'escargots',
+    'falafel',
+    'filet_mignon',
+    'fish_and_chips',
+    'foie_gras',
+    'french_fries',
+    'french_onion_soup',
+    'french_toast',
+    'fried_calamari',
+    'fried_rice',
+    'frozen_yogurt',
+    'garlic_bread',
+    'gnocchi',
+    'greek_salad',
+    'grilled_cheese_sandwich',
+    'grilled_salmon',
+    'guacamole',
+    'gyoza',
+    'hamburger',
+    'hot_and_sour_soup',
+    'hot_dog',
+    'huevos_rancheros',
+    'hummus',
+    'ice_cream',
+    'lasagna',
+    'lobster_bisque',
+    'lobster_roll_sandwich',
+    'macaroni_and_cheese',
+    'macarons',
+    'miso_soup',
+    'mussels',
+    'nachos',
+    'omelette',
+    'onion_rings',
+    'oysters',
+    'pad_thai',
+    'paella',
+    'pancakes',
+    'panna_cotta',
+    'peking_duck',
+    'pho',
+    'pizza',
+    'pork_chop',
+    'poutine',
+    'prime_rib',
+    'pulled_pork_sandwich',
+    'ramen',
+    'ravioli',
+    'red_velvet_cake',
+    'risotto',
+    'samosa',
+    'sashimi',
+    'scallops',
+    'seaweed_salad',
+    'shrimp_and_grits',
+    'spaghetti_bolognese',
+    'spaghetti_carbonara',
+    'spring_rolls',
+    'steak',
+    'strawberry_shortcake',
+    'sushi',
+    'tacos',
+    'takoyaki',
+    'tiramisu',
+    'tuna_tartare',
+    'waffles'
+];
+
 const Predict = () => {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -98,6 +202,22 @@ const Predict = () => {
                                 </div>
                             )}
                         </div>
+                    </div>
+                </div>
+            </div>
+            <div className="max-w-4xl mx-auto mt-8">
+                <div className="bg-white shadow-lg rounded-lg p-6">
+                    <h2 className="text-xl font-semibold text-gray-900 mb-4">확인 가능한 음식 리스트</h2>
+                    <p className="text-sm text-gray-600 mb-3">아래 목록의 음식 이미지를 업로드하면 분류 결과를 확인할 수 있습니다.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                        {FOOD_ITEMS.map((item) => (
+                            <div
+                                key={item}
+                                className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-sm text-gray-800"
+                            >
+                                {item}
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

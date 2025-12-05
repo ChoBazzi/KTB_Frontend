@@ -18,8 +18,9 @@ const PostDetail = () => {
         const fetchPost = async () => {
             try {
                 const response = await postService.getOne(id);
-                setPost(response.data);
-                reset(response.data);
+                const data = extractPost(response.data);
+                setPost(data);
+                reset(data);
             } catch (error) {
                 console.error('Failed to fetch post:', error);
             }
@@ -41,7 +42,7 @@ const PostDetail = () => {
     const handleUpdate = async (data) => {
         try {
             const response = await postService.update(id, data);
-            setPost(response.data);
+            setPost(extractPost(response.data));
             setIsEditing(false);
         } catch (error) {
             console.error('Failed to update post:', error);
@@ -89,15 +90,15 @@ const PostDetail = () => {
                         <dl className="sm:divide-y sm:divide-gray-200">
                             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                                 <dt className="text-sm font-medium text-gray-500">제목</dt>
-                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{post.title}</dd>
+                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{post?.title || '-'}</dd>
                             </div>
                             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                                 <dt className="text-sm font-medium text-gray-500">작성자</dt>
-                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{post.author}</dd>
+                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{post?.author || '-'}</dd>
                             </div>
                             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                                 <dt className="text-sm font-medium text-gray-500">내용</dt>
-                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-wrap">{post.content}</dd>
+                                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-wrap">{post?.content || '-'}</dd>
                             </div>
                         </dl>
                     )}
@@ -105,6 +106,13 @@ const PostDetail = () => {
             </div>
         </Layout>
     );
+};
+
+const extractPost = (raw) => {
+    if (!raw) return null;
+    if (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) return raw.data;
+    if (raw.post && typeof raw.post === 'object') return raw.post;
+    return raw;
 };
 
 export default PostDetail;

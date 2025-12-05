@@ -7,14 +7,26 @@ import { MessageSquare } from 'lucide-react';
 const Home = () => {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchPosts = async () => {
             try {
                 const response = await postService.getAll();
-                setPosts(response.data);
+                const data = response.data;
+                // 백엔드 응답 형태가 배열이 아닐 때 대비
+                if (Array.isArray(data)) {
+                    setPosts(data);
+                } else if (Array.isArray(data?.posts)) {
+                    setPosts(data.posts);
+                } else if (Array.isArray(data?.data)) {
+                    setPosts(data.data);
+                } else {
+                    setPosts([]);
+                }
             } catch (error) {
                 console.error('Failed to fetch posts:', error);
+                setError('게시글을 불러오는 중 오류가 발생했습니다.');
             } finally {
                 setLoading(false);
             }
@@ -37,11 +49,16 @@ const Home = () => {
         <Layout>
             <div className="space-y-6">
                 <h1 className="text-3xl font-bold text-gray-900">최신 게시글</h1>
+                {error && (
+                    <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-md">
+                        {error}
+                    </div>
+                )}
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {posts.map((post) => (
                         <Link
-                            key={post.id}
-                            to={`/post/${post.id}`}
+                            key={post.id || post._id}
+                            to={`/post/${post.id || post._id}`}
                             className="block bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden"
                         >
                             <div className="p-6">

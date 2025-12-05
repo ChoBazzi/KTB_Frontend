@@ -45,7 +45,7 @@ const Navbar = () => {
                             </div>
                         ) : (
                             <div className="flex space-x-4">
-                                <Link to="/login" className="text-gray-500 hover:text-gray-900 font-medium">
+                                <Link to="/login" className=" bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 font-medium">
                                     로그인
                                 </Link>
                                 <Link to="/signup" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 font-medium">
